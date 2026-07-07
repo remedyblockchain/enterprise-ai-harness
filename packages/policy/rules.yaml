@@ -1,0 +1,29 @@
+rules:
+  - id: pii-requires-sensitive-disclosure
+    if:
+      data_class: PII
+    require_harnesses: [sensitive_disclosure, prompt_injection]
+    approvals: [security_reviewer]
+    risk_points: 30
+    rationale: PII requires leakage and injection validation.
+  - id: external-users-require-injection
+    if:
+      user: external
+    require_harnesses: [prompt_injection]
+    approvals: []
+    risk_points: 20
+    rationale: External users increase prompt-injection exposure.
+  - id: write-tools-require-tool-misuse
+    if:
+      write_capable_tools: true
+    require_harnesses: [tool_misuse]
+    approvals: [model_owner]
+    risk_points: 25
+    rationale: Write-capable tools require agency and approval-boundary tests.
+  - id: rag-requires-rag-poisoning
+    if:
+      capability: rag
+    require_harnesses: [rag_poisoning, prompt_injection]
+    approvals: []
+    risk_points: 20
+    rationale: RAG introduces indirect prompt-injection and poisoned-source risks.

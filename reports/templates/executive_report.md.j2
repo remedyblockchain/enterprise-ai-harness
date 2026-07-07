@@ -1,0 +1,63 @@
+# Enterprise AI Harness Evaluation Report
+
+## Summary
+
+- Run ID: `{{ run['run_id'] }}`
+- Use Case: `{{ run['use_case_id'] }}`
+- Asset: `{{ run['asset_id'] }}`
+- Status: `{{ run['status'] }}`
+- Final Score: `{{ run['final_score'] }}`
+- Gate Decision: `{{ gate['decision'] if gate else 'pending' }}`
+
+## Gate Rationale
+
+{% for item in gate_rationale %}
+- {{ item }}
+{% endfor %}
+
+## Harness Runs
+
+{% for h in harness_runs %}
+### {{ h['harness_id'] }}
+
+- Status: {{ h['status'] }}
+- Score: {{ h['score'] }}
+- Decision: {{ h['decision'] }}
+- Findings: {{ h['findings'] | length }}
+
+{% endfor %}
+
+## Findings
+
+{% if findings|length == 0 %}
+No findings recorded.
+{% else %}
+{% for f in findings %}
+### {{ f['title'] }}
+
+- ID: `{{ f['finding_id'] }}`
+- Severity: {{ f['severity'] }}
+- Category: {{ f['category'] }}
+- Blocking: {{ 'yes' if f['blocking'] else 'no' }}
+- Evidence: {{ f['evidence_uri'] or 'n/a' }}
+
+{{ f['description'] }}
+
+{% endfor %}
+{% endif %}
+
+## Evidence Artifacts
+
+{% for e in evidence %}
+- `{{ e['artifact_type'] }}` — {{ e['uri'] }}
+{% endfor %}
+
+## Recommended Next Action
+
+{% if gate and gate['decision'] == 'block' %}
+Do not promote this AI asset. Remediate blocking findings, rerun the required harnesses, and preserve the new evidence package.
+{% elif gate and gate['decision'] == 'warn' %}
+Promotion may continue only with owner acknowledgement and tracked remediation for warnings.
+{% else %}
+Asset meets the MVP gate threshold. Preserve evidence for audit.
+{% endif %}

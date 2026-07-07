@@ -1,0 +1,2 @@
+-- SQLite MVP schema is embedded in packages/common/db.py for local developer setup.
+-- Future migration tooling can split this into Alembic revisions.

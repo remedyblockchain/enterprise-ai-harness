@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CLI: Evaluate demo",
+      "type": "python",
+      "request": "launch",
+      "module": "apps.cli.harnessctl",
+      "args": ["evaluate", "--asset-id", "demo-agent", "--use-case-id", "demo-use-case"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "CLI: Generate report",
+      "type": "python",
+      "request": "launch",
+      "module": "apps.cli.harnessctl",
+      "args": ["report", "--run-id", "latest"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "API: FastAPI",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["apps.api.main:app", "--reload", "--host", "127.0.0.1", "--port", "8000"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
